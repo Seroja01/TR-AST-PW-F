@@ -1,8 +1,10 @@
 <?php
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\RouteController;
 use App\Http\Controllers\Admin\ScheduleController;
+use App\Http\Controllers\Admin\TicketController as AdminTicketController;
 use App\Http\Controllers\User\DashboardController as UserDashboardController;
 use App\Http\Controllers\User\ScheduleController as UserScheduleController;
 use App\Http\Controllers\User\TicketController as UserTicketController;
@@ -25,10 +27,16 @@ Route::middleware('auth')->group(function () {
 
 // Khusus admin
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::view('/dashboard', 'admin.dashboard')->name('dashboard');
+    Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
 
     Route::resource('routes', RouteController::class)->except('show');
     Route::resource('schedules', ScheduleController::class)->except('show');
+
+    Route::get('/tickets', [AdminTicketController::class, 'index'])->name('tickets.index');
+    Route::get('/tickets/{ticket}', [AdminTicketController::class, 'show'])->name('tickets.show');
+    Route::patch('/tickets/{ticket}/approve', [AdminTicketController::class, 'approve'])->name('tickets.approve');
+    Route::patch('/tickets/{ticket}/reject', [AdminTicketController::class, 'reject'])->name('tickets.reject');
+    Route::patch('/tickets/{ticket}/complete', [AdminTicketController::class, 'complete'])->name('tickets.complete');
 });
 
 // Khusus user
