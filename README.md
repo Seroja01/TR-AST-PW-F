@@ -79,4 +79,4 @@ Buka http://127.0.0.1:8000
 | 2 | CRUD data master rute (routes) termasuk upload gambar dan jadwal keberangkatan (schedules) |
 | 3 | Dashboard user, katalog jadwal, pemesanan tiket (kalkulasi otomatis & upload bukti), edit/batal tiket, serta ownership check |
 | 4 | Verifikasi tiket, dashboard admin, dokumentasi (README) |
-"# TR-AST-PW-F" 
+
